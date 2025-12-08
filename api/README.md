@@ -1,9 +1,11 @@
+# 📘 Guia Completo de Configuração
+
+## 📦 Instalar Dependências
 ```bash
 npm install
 ```
 
-## Configure as variáveis de ambiente
-Crie um arquivo .env na raiz:
+## ⚙️ Variáveis de Ambiente (.env)
 ```env
 PORT=3000
 DB_HOST=localhost
@@ -14,54 +16,56 @@ DB_PASS=postgres
 NODE_ENV=development
 ```
 
+## 🐳 Subir Containers
 ```bash
 docker compose up -d --build
 ```
 
-
+## 🗄️ Banco de Dados
 ```bash
 npm run db:create
-
 npm run db:migrate
 ```
 
-🧪 Testes Automatizados com Jest
-📥 Instalação do Jest
+# 🧪 Testes com Jest
+
+## 📥 Instalação
+```bash
 npm install --save-dev jest
+```
 
-
-Caso o projeto esteja usando ES Modules ("type": "module" no package.json), use o seguinte script no package.json:
-
+## ⚙️ ES Modules ("type": "module")
+```json
 "scripts": {
   "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
 }
+```
 
-🧷 Configuração do Jest (Opcional, mas Recomendado)
-
-Crie o arquivo jest.config.js na raiz do projeto:
-
+## 🧷 jest.config.js (Opcional)
+```javascript
 export default {
   testEnvironment: "node",
 };
+```
 
-▶️ Rodar os Testes
+## ▶️ Rodar Testes
+```bash
 npm test
-
+```
 
 Ou:
 ```bash
-
 npx jest
 ```
-📊 Cobertura de Testes (Coverage)
-📌 Gerar Relatório de Cobertura
-npm test -- --coverage
 
+## 📊 Cobertura (Coverage)
+```bash
+npm test -- --coverage
+```
 
 Ou:
 ```bash
-
 npx jest --coverage
-
 ```
-Após a execução, será criada a pasta coverage/ contendo os relatórios.
+
+Após isso, será criada a pasta **coverage/** com os relatórios.
